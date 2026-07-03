@@ -10,12 +10,12 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
-import top.yhsabc233.fzh.FzhClient;
+import top.yhsabc233.fzh.Fzh;
 import top.yhsabc233.fzh.config.FzhConfig;
 import top.yhsabc233.fzh.function.HealthDisplay;
 
 public class HealthDisplayHud {
-	private static final Identifier HPDP_HUD_LAYER = Identifier.of(FzhClient.MOD_ID, "hpdp-hud-layer");
+	private static final Identifier HPDP_HUD_LAYER = Identifier.of(Fzh.MOD_ID, "hpdp-hud-layer");
 	private static final MinecraftClient client = MinecraftClient.getInstance();
 	
 	public static void register() {

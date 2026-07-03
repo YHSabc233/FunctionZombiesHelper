@@ -10,22 +10,16 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
 import org.jetbrains.annotations.Nullable;
 import top.yhsabc233.fzh.config.FzhConfig;
-import top.yhsabc233.fzh.gui.screen.PositionModifyScreen;
 
 public class DraggableWidget extends ClickableWidget {
 	private final String widgetName;
 	private double dragOffsetX;
 	private double dragOffsetY;
 	
-	/// 该功能目前仅适用于 {@link PositionModifyScreen}
+	/// 可自定义长宽的拖拽组件。
 	public DraggableWidget(int x, int y, int width, int height, @Nullable String widgetName) {
 		super(x, y, width, height, Text.empty());
 		this.widgetName = widgetName;
-	}
-	
-	@Override
-	protected boolean isValidClickButton(int button) {
-		return button == 0;
 	}
 	
 	@Override
@@ -92,11 +86,9 @@ public class DraggableWidget extends ClickableWidget {
 	}
 	
 	@Override
-	public void playDownSound(SoundManager soundManager) {
-	}
+	public void playDownSound(SoundManager soundManager) { }
 	
 	@Override
-	protected void appendClickableNarrations(NarrationMessageBuilder builder) {
-	}
+	protected void appendClickableNarrations(NarrationMessageBuilder builder) { }
 	
 }

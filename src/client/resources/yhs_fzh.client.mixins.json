@@ -4,7 +4,7 @@
 	"package": "top.yhsabc233.fzh.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"SoundManagerMixin",
+		"EntityRenderDispatcherMixin",
 		"TitleScreenMixin"
 	],
 	"injectors": {

@@ -8,7 +8,8 @@
 		"YHSabc233"
 	],
 	"contributors": [
-		"XMM010"
+		"XMM010",
+		"_447"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/function-zombies-helper",
@@ -20,13 +21,7 @@
 	
 	"environment": "client",
 	"entrypoints": {
-		"fabric-datagen": [
-			"top.yhsabc233.fzh.FzhDataGenerator"
-		],
 		"client": [
-			"top.yhsabc233.fzh.FzhClient"
-		],
-		"main": [
 			"top.yhsabc233.fzh.Fzh"
 		],
 		"modmenu": [
@@ -34,7 +29,6 @@
 		]
 	},
 	"mixins": [
-		"yhs_fzh.mixins.json",
 		{
 			"config": "yhs_fzh.client.mixins.json",
 			"environment": "client"
@@ -52,20 +46,5 @@
 	},
 	"suggests": {
 		"modmenu": ">=14.0.0"
-	},
-	"custom": {
-		"modmenu": {
-			"links": {
-			},
-			"badges": [],
-			"parent": {
-				"id": "yhs_fzh",
-				"name": "Function Zombies Helper",
-				"description": "A helper mod for Function Zombies.",
-				"icon": "assets/yhs_fzh/icon.png",
-				"badges": []
-			},
-			"update_checker": true
-		}
 	}
 }

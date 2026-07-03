@@ -7,7 +7,7 @@
 	"fzh.tips.usingbetaversion.title": "You're using BETA version of FZH!",
 	"fzh.tips.usingbetaversion.description": "If you encounter any issues, report to YHSabc233, thanks!",
 	
-	"fzh.message.unkown": "Unknown command. Type /fzh help for assistance.",
+	"fzh.message.unknown": "Unknown command. Type `/fzh help` for assistance.",
 
 	"fzh.screen.positionModify.title": "Position Modify",
 	"fzh.screen.positionModify.tips": "Drag text to modify the widget display position.",
@@ -16,8 +16,8 @@
 	"fzh.screen.config.title": "FZH Config",
 	"fzh.screen.config.description": "The all new FZH config GUI based YACL.",
 	
-	"key.fzh.zhf": "ZHF Toggle",
 	"key.fzh.category": "Function Zombies Helper",
+	"key.fzh.playerHidden": "Player Hidden Toggle",
 	
 	"fzh.config.group.hpdp.name": "Health display Config",
 	"fzh.config.group.hpdp.description": "FZH Health display config.",
@@ -41,6 +41,12 @@
 	"fzh.config.alwaysDisplayed.name": "Always displayed",
 	"fzh.config.alwaysDisplayed.description": "Switch the Health display can display over debug screen.",
 	"fzh.config.valueBeforeName.name": "Value display before name",
-	"fzh.config.valueBeforeName.description": "if true:\n  ❤ Player1 20\nif false:\n  Player1 20 ❤"
+	"fzh.config.valueBeforeName.description": "if true:\n  ❤ Player1 20\nif false:\n  Player1 20 ❤",
+	"fzh.config.playerHiddenStatus.name": "Hide Players When Blocked",
+	"fzh.config.playerHiddenStatus.description": "Automatically hide other players' models when they get too close and block your view.",
+	"fzh.config.hideRangeThreshold.name": "Hide Trigger Distance",
+	"fzh.config.hideRangeThreshold.description": "Players within this distance (e.g., 15 = 1.5 blocks) will be hidden.",
+	"fzh.config.playerHiddenSound.name": "Sound feedback for player hide toggle chat",
+	"fzh.config.playerHiddenSound.description": "Whether to play a sound along with the chat feedback when pressing the player hide toggle hotkey."
 	
 }

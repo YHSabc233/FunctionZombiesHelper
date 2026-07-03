@@ -1,8 +1,8 @@
 package top.yhsabc233.fzh.config;
 
 import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerFieldControllerBuilder;
-import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -18,6 +18,7 @@ public class FzhConfigYaclApi {
 	public static Screen createScreen(Screen parent) {
 		return YetAnotherConfigLib.createBuilder()
 			.title(translatable("fzh.screen.config.title"))
+			
 			.category(ConfigCategory.createBuilder()
 				.name(translatable("fzh.screen.config.title"))
 				.tooltip(translatable("fzh.screen.config.description"))
@@ -26,12 +27,12 @@ public class FzhConfigYaclApi {
 				.group(createGlobalGroup())
 				
 				.build())
+			
 			.save(FzhConfigManager::saveConfig)
 			.build()
 			.generateScreen(parent);
 	}
 	
-	// ---------- 按功能拆分的组构建方法 ----------
 	private static OptionGroup createHpdpGroup() {
 		return OptionGroup.createBuilder()
 			.name(translatable("fzh.config.group.hpdp.name"))
@@ -39,13 +40,13 @@ public class FzhConfigYaclApi {
 			
 			.option(booleanOption("fzh.config.hpdpSwitch", () -> config.hpdpSwitch, v -> config.hpdpSwitch = v, true))
 			.option(intOption("fzh.config.hpdpDisplayX", () -> config.hpdpDisplayX, v -> config.hpdpDisplayX = v, 10))
-			.option(intOption("fzh.config.hpdpDisplayY", () -> config.hpdpDisplayY, v -> config.hpdpDisplayY = v, 30))
+			.option(intOption("fzh.config.hpdpDisplayY", () -> config.hpdpDisplayY, v -> config.hpdpDisplayY = v, 10))
 			.option(intOption("fzh.config.maxPlayersToShow", () -> config.maxPlayersToShow, v -> config.maxPlayersToShow = v, 10))
 			.option(booleanOption("fzh.config.valueBeforeName", () -> config.valueBeforeName, v -> config.valueBeforeName = v, true))
 			
 			.build();
 	}
-
+	
 	private static OptionGroup createGlobalGroup() {
 		return OptionGroup.createBuilder()
 			.name(translatable("fzh.config.group.global.name"))
@@ -60,20 +61,33 @@ public class FzhConfigYaclApi {
 			.option(booleanOption("fzh.config.isEnabled", () -> config.globalSwitch, v -> config.globalSwitch = v, true))
 			.option(intOption("fzh.config.textMargin", () -> config.textMargin, v -> config.textMargin = v, 10))
 			
+			.option(booleanOption("fzh.config.playerHiddenStatus", () -> config.playerHiddenStatus, v -> config.playerHiddenStatus = v, false))
+			.option(intOption("fzh.config.hideRangeThreshold", () -> (int) (config.hideRangeThreshold * 10),   /* 读：10倍取整*/v -> config.hideRangeThreshold = v / 10.0, /* 写：除以10还原*/ 15)) // 默认 15 → 1.5 格
+			.option(booleanOption("fzh.config.playerHiddenSound", () -> config.playerHiddenSound, v -> config.playerHiddenSound = v, true))
+
 			.build();
 	}
 	
-	// ---------- 通用辅助方法，消灭重复代码 ----------
-	private static Option<Boolean> booleanOption(String key, Supplier<Boolean> getter, Consumer<Boolean> setter, boolean defaultVal) {
+	private static Option<Boolean> booleanOption(
+		String key,
+		Supplier<Boolean> getter,
+		Consumer<Boolean> setter,
+		boolean defaultVal
+	) {
 		return Option.<Boolean>createBuilder()
 			.name(translatable(key + ".name"))
 			.description(OptionDescription.of(translatable(key + ".description")))
 			.binding(defaultVal, getter, setter)
-			.controller(TickBoxControllerBuilder::create)
+			.controller(BooleanControllerBuilder::create)
 			.build();
 	}
 	
-	private static Option<Integer> intOption(String key, Supplier<Integer> getter, Consumer<Integer> setter, int defaultVal) {
+	private static Option<Integer> intOption(
+		String key,
+		Supplier<Integer> getter,
+		Consumer<Integer> setter,
+		int defaultVal
+	) {
 		return Option.<Integer>createBuilder()
 			.name(translatable(key + ".name"))
 			.description(OptionDescription.of(translatable(key + ".description")))
@@ -82,7 +96,6 @@ public class FzhConfigYaclApi {
 			.build();
 	}
 	
-	private static Text translatable(String key) {
-		return Text.translatable(key);
-	}
+	private static Text translatable(String key) { return Text.translatable(key); }
+	
 }
