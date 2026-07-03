@@ -16,7 +16,6 @@ public class DebugScreen extends Screen {
 	}
 	
 	public DraggableWidget testDrag1;
-	public DraggableWidget testDrag2;
 	
 	@Override
 	protected void init() {
@@ -30,13 +29,18 @@ public class DebugScreen extends Screen {
 		);
 		
 		ButtonWidget openPositionModifyButton = ButtonWidget.builder(
-			Text.literal("PositionModifyScreen"),
+			Text.literal("位置修改界面"),
 			button -> {if (client != null) client.setScreen(new PositionModifyScreen(this));}
 		).dimensions(this.width / 2 - 100, this.height - 30, 180, 20).build();
 		
+		ButtonWidget configButton = ButtonWidget.builder(
+			Text.literal("配置界面"),
+			button -> {if (client != null) client.setScreen(new ConfigurationScreen(this));}
+		).build();
+		
 		this.addDrawableChild(testDrag1);
-		this.addDrawableChild(testDrag2);
 		this.addDrawableChild(openPositionModifyButton);
+		this.addDrawableChild(configButton);
 	}
 	
 	@Override
@@ -45,7 +49,7 @@ public class DebugScreen extends Screen {
 		
 		context.drawCenteredTextWithShadow(
 			this.textRenderer,
-			Text.literal("Debug Screen"),
+			Text.literal("调试区"),
 			this.width / 2,
 			10,
 			0xFFFFFF
@@ -53,8 +57,6 @@ public class DebugScreen extends Screen {
 	}
 	
 	@Override
-	public void close() {
-		if (client != null) client.setScreen(parent);
-	}
+	public void close() { if (client != null) client.setScreen(parent); }
 	
 }

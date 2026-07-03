@@ -1,6 +1,6 @@
 package top.yhsabc233.fzh.config;
 
-import top.yhsabc233.fzh.FzhClient;
+import top.yhsabc233.fzh.Fzh;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -33,7 +33,7 @@ public class FzhConfigManager {
 				}
 				
 			} catch (Exception e) {
-				FzhClient.LOGGER.error("[FZH] Failed to load config, using default. beacuse: ", e);
+				Fzh.LOGGER.error("[FZH] Failed to load config, using default. beacuse: ", e);
 				saveConfig();
 			}
 		} else {
@@ -47,7 +47,7 @@ public class FzhConfigManager {
 		try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
 			GSON.toJson(FzhConfig.CONFIG, writer);
 		} catch (Exception e) {
-			FzhClient.LOGGER.error("[FZH] Failed to save config file! beacuse: ", e);
+			Fzh.LOGGER.error("[FZH] Failed to save config file! beacuse: ", e);
 		}
 	}
 	

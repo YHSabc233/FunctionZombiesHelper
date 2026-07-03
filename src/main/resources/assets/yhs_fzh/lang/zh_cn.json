@@ -7,7 +7,7 @@
 	"fzh.tips.usingbetaversion.title": "你正在使用FZH测试版！",
 	"fzh.tips.usingbetaversion.description": "可能会出现一些bug，欢迎反馈给YHSabc233。",
 	
-	"fzh.message.unkown": "未知的命令，请输入/fzh help获取帮助。",
+	"fzh.message.unknown": "未知的命令，请输入/fzh help获取帮助。",
 
 	"fzh.screen.positionModify.title": "位置修改",
 	"fzh.screen.positionModify.tips": "拖拽文本以修改物件的显示位置。",
@@ -16,8 +16,8 @@
 	"fzh.screen.config.title": "FZH 配置",
 	"fzh.screen.config.description": "基于 YACL 制作的新 FZH 配置界面。",
 	
-	"key.fzh.zhf": "ZHF 开关",
 	"key.fzh.category": "Function Zombies Helper",
+	"key.fzh.playerHidden": "玩家隐藏 开关",
 	
 	"fzh.config.group.hpdp.name": "血量显示 配置",
 	"fzh.config.group.hpdp.description": "FZH 的血量显示配置。",
@@ -41,6 +41,12 @@
 	"fzh.config.alwaysDisplayed.name": "始终显示",
 	"fzh.config.alwaysDisplayed.description": "切换是否允许本模组HUD显示覆盖调试信息。",
 	"fzh.config.valueBeforeName.name": "数值显示在玩家名称前",
-	"fzh.config.valueBeforeName.description": "如果启用:\n  ❤ Player1 20\n如果禁用:\n  Player1 20 ❤"
+	"fzh.config.valueBeforeName.description": "如果启用:\n  ❤ Player1 20\n如果禁用:\n  Player1 20 ❤",
+	"fzh.config.playerHiddenStatus.name": "遮挡时隐藏玩家",
+	"fzh.config.playerHiddenStatus.description": "当其他玩家靠得太近遮挡视线时，自动隐藏他们的模型。",
+	"fzh.config.hideRangeThreshold.name": "隐藏触发距离",
+	"fzh.config.hideRangeThreshold.description": "距离小于该值的玩家将被隐藏（例如 15 = 1.5 格）。",
+	"fzh.config.playerHiddenSound.name": "玩家隐藏功能聊天反馈附带音效",
+	"fzh.config.playerHiddenSound.description": "按下玩家隐藏功能快捷键时返回的启用禁用聊天反馈是否附带音效。"
 	
 }

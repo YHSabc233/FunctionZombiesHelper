@@ -9,7 +9,7 @@ public class FzhConfig {
 	
 	// HPDP Config
 	public int hpdpDisplayX = 10;
-	public int hpdpDisplayY = 30;
+	public int hpdpDisplayY = 10;
 	public boolean hpdpSwitch = true;
 	public int maxPlayersToShow = 8;
 	public String colorScheme = "both";
@@ -20,6 +20,11 @@ public class FzhConfig {
 	public int textMargin = 10;
 	public boolean alwaysDisplayed = false;
 	public boolean betaTipEnabled = true;
+	public boolean playerHiddenSound = true;
+
+	// Player Hidden Config
+	public boolean playerHiddenStatus = false;
+	public double hideRangeThreshold = 1.0;
 	
 	// Runtime flags (not persisted)
 	public static boolean positionModifying = false;

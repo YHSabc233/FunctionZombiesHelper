@@ -21,14 +21,11 @@ loom {
     }
 }
 
-fabricApi {
-    configureDataGeneration {
-        client = true
-    }
-}
+
 
 repositories {
     mavenCentral()
+    // 加了些东西 因为需要前置模组 I added something because FZH needs YACL and modmenu...
     maven {
         name = "Terraformers"
         url = "https://maven.terraformersmc.com/"
@@ -80,20 +77,7 @@ java {
 }
 
 jar {
-    from("LICENSE") {
+    /*from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }
-    }
-}
-
-publishing {
-    publications {
-        create("mavenJava", MavenPublication) {
-            artifactId = project.archives_base_name
-            from components.java
-        }
-    }
-
-    repositories {
-
-    }
+    }*/
 }
